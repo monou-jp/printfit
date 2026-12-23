@@ -1,0 +1,22 @@
+{
+  "name": "printfit",
+  "version": "1.0.0",
+  "description": "Web画面を、帳票としてきれいに印刷するライブラリ",
+  "main": "printfit.js",
+  "unpkg": "printfit.min.js",
+  "jsdelivr": "printfit.min.js",
+  "files": [
+    "printfit.js",
+    "printfit.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/printfit.git"
+  },
+  "homepage": "https://monou-jp.github.io/printfit/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
