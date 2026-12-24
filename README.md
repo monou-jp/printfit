@@ -202,7 +202,7 @@ Chrome・Edge・Firefox（126 以降）・Safari の最近の版を想定して�
 
 ```sh
 npm install
-npm test          # テスト（Node.js 18 以降、jsdom を使う）
+npm test          # テスト（Node.js 22.22 以降、jsdom を使う）
 npm run build     # printfit.min.js を作り、docs/ へ写し、CDN の版と SRI を書き換える
 npm run check     # 作成物が最新か確かめる（CI で実行）
 ```

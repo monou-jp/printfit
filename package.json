@@ -24,15 +24,15 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.js\"",
     "check": "node scripts/build.js --check"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "terser": "^5.39.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.22"
   },
   "repository": {
     "type": "git",

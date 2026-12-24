@@ -4,7 +4,7 @@
 
 ## 準備
 
-Node.js 18 以降が必要です。
+Node.js 22.22 以降が必要です。
 
 ```sh
 git clone https://github.com/monou-jp/printfit.git
