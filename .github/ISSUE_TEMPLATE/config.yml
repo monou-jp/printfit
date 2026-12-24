@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 脆弱性の報告
+    url: https://github.com/monou-jp/printfit/security/advisories/new
+    about: 脆弱性は公開の Issue ではなく、こちらから非公開でお知らせください。
+  - name: 説明ページ・デモ
+    url: https://monou-jp.github.io/printfit/
+    about: 使い方や属性の一覧はこちら。

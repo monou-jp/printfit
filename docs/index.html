@@ -1,80 +1,352 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PrintFit | Web画面を、帳票としてきれいに印刷するライブラリ</title><meta name="description" content="必要な範囲だけの印刷、1枚に収める縮小、決まった行数での改ページ、見出しの繰り返しを、属性だけで指定できます。印刷が終わると画面は元に戻ります。"><link rel="canonical" href="https://monou-jp.github.io/printfit/">
-<meta property="og:type" content="website"><meta property="og:title" content="PrintFit | Web画面を、帳票としてきれいに印刷するライブラリ"><meta property="og:description" content="必要な範囲だけの印刷、1枚に収める縮小、決まった行数での改ページ、見出しの繰り返しを、属性だけで指定できます。印刷が終わると画面は元に戻ります。"><meta property="og:url" content="https://monou-jp.github.io/printfit/"><meta property="og:image" content="https://monou-jp.github.io/printfit/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrintFit | Web画面を、帳票としてきれいに印刷するライブラリ</title>
+<meta name="description" content="必要な範囲だけの印刷、1枚に収める縮小、決まった行数での改ページ、見出しの繰り返しを、HTML の属性だけで指定できる JavaScript ライブラリ。印刷が終わると画面は元に戻ります。依存なし・約5KB（gzip）。">
+<link rel="canonical" href="https://monou-jp.github.io/printfit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PrintFit | Web画面を、帳票としてきれいに印刷するライブラリ">
+<meta property="og:description" content="範囲印刷・1枚に縮小・行数での改ページ・見出しの繰り返しを、属性だけで。">
+<meta property="og:url" content="https://monou-jp.github.io/printfit/">
+<meta property="og:image" content="https://monou-jp.github.io/printfit/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5c7a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('rows'),i,j;for(i=1;i<=25;i++){var r=b.insertRow();['No.'+i,['空調機','給湯器','ポンプ','分電盤'][i%4]+' '+i+'号',i%7?'良好':'要確認'].forEach(function(v){r.insertCell().textContent=v})}
-var t=document.getElementById('widet');for(i=0;i<32;i++){r=t.insertRow();for(j=0;j<32;j++){var c=document.createElement(i&&j?'td':'th');c.textContent=i?(j?'●':'職員'+i):(j?j+'日':'氏名');c.style.whiteSpace='nowrap';r.appendChild(c)}}});</script>
-<script src="printfit.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>PrintFit</h1><p class="t">Web画面を、帳票としてきれいに印刷するライブラリ</p><p>必要な範囲だけの印刷、1枚に収める縮小、決まった行数での改ページ、見出しの繰り返しを、属性だけで指定できます。印刷が終わると画面は元に戻ります。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約9KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/printfit">GitHub</a><a href="printfit.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>画面をそのまま印刷すると、メニューやボタンまで出てしまう</li><li>表が途中で切れ、2枚目に見出しがない</li><li>あと少しで1枚に収まるのに、はみ出す</li><li>入力欄の長い文章が、印刷すると途中で切れる</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（printfit.js を置き、script を1行足す） → 範囲を決める（用紙・行数・縮小を属性で書く） → 印刷する（終わると、画面は元に戻る）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>点検報告書</h3><p>下の枠の中だけを印刷します。25行の表を1枚10行ずつに分け、空行とページ番号を付けます。</p></div><div class="live"><button data-printfit-print="#report">この報告書を印刷</button>
-<section id="report" class="sheet" data-printfit-size="A4" data-printfit-margin="15">
-  <h3>設備点検報告書 <small data-printfit-stamp></small></h3>
-  <label>所見<textarea rows="2">給湯設備に軽い水漏れあり。
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a;--key2:#084a63;--bad:#b3261e;--paper:#fff;--bg:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+img{max-width:100%;height:auto}
+.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--key)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere;font-size:.92em}
+pre{margin:0 0 1rem;padding:.9rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}
+/* ヒーロー */
+.hero{position:relative;color:#fff;background:#0b3a4d url(img/photos/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,40,54,.94) 0%,rgba(11,92,122,.86) 55%,rgba(11,92,122,.55) 100%)}
+.hero .w{position:relative;padding-top:3.5rem;padding-bottom:3.5rem}
+.hero h1{margin:0;font-size:3rem;line-height:1.15;letter-spacing:.01em}
+.hero .t{font-size:1.45rem;font-weight:700;margin:.8rem 0 .4rem}
+.hero p{max-width:40em;margin:.4rem 0}
+.hero .meta{font-size:.92rem;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.55rem 1.2rem;border-radius:.4rem;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.p{background:#fff;color:var(--key)}.btn.s{color:#fff}
+.btn:hover{text-decoration:underline}
+/* 本文 */
+.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.3rem;font-size:.93rem}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+main{min-width:0}
+h2{font-size:1.55rem;line-height:1.4;margin:3.5rem 0 1rem;padding-bottom:.35rem;border-bottom:2px solid var(--line)}
+h3{font-size:1.15rem;margin:1.6rem 0 .5rem}
+li{margin:.3rem 0}
+.lead{font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;background:var(--paper)}
+.card h3{margin:0 0 .3rem;font-size:1.05rem}
+.card p{margin:0;color:var(--sub);font-size:.95rem}
+.pain{display:grid;grid-template-columns:1fr auto 1fr;gap:.2rem .8rem;align-items:center;border-bottom:1px solid var(--line);padding:.7rem 0}
+.pain .b{color:var(--bad)}.pain .arrow{color:var(--sub)}.pain .a{font-weight:700;color:var(--key2)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.use{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:var(--paper)}
+.use img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.use div{padding:.8rem 1rem 1rem}.use h3{margin:0 0 .3rem;font-size:1.05rem}.use p{margin:0;font-size:.94rem;color:var(--sub)}
+figure{margin:1rem 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}
+.shot{overflow-x:auto}.shot img{display:block;border:1px solid var(--line);border-radius:.5rem}
+.flow{width:100%;min-width:40rem;display:block}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem;margin:0 0 1rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
+.ref td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:#2e7d32;border-radius:.25rem;padding:0 .35rem;margin-left:.3rem;vertical-align:.1em}
+/* デモ */
+.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}
+.demo>div{padding:1.1rem 1.25rem}.demo>.live{border-top:1px solid var(--line)}
+.demo h3{margin:0 0 .2rem}.demo p{margin:.2rem 0 .6rem}
+.demo pre{border-radius:0;margin:0}
+.live label{display:block;margin:0 0 .8rem;font-weight:700}
+.live textarea{display:block;width:100%;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem}
+.live>button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .6rem 0}
+.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.4rem}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.ex a.card{text-decoration:none;color:inherit;display:block}.ex a.card:hover h3{text-decoration:underline}
+.ex img{display:block;border:1px solid var(--line);border-radius:.35rem;margin-bottom:.6rem;aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin:1.2rem 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--key);color:#fff;font-weight:700;text-align:center;line-height:1.9rem}
+details.faq{border-bottom:1px solid var(--line);padding:.6rem 0}
+details.faq summary{cursor:pointer;font-weight:700}
+details.faq p{margin:.5rem 0 0}
+footer{margin-top:4rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line);color:var(--sub);font-size:.92rem}
+footer p{margin:.2rem 0}
+@media(max-width:52rem){
+  .lay{display:block}
+  .toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .hero h1{font-size:2.3rem}.hero .t{font-size:1.2rem}
+  .pain{grid-template-columns:1fr;gap:0}.pain .arrow{display:none}
+  .shot img.wide{max-width:none;width:46rem}
+}
+</style>
+<script>
+// デモ用の表の行を作る（PrintFit の動作には関係ない）
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.getElementById('rows'), t = document.getElementById('widet'), i, j, r, c;
+  for (i = 1; i <= 25; i++) {
+    r = b.insertRow();
+    ['No.' + i, ['空調機', '給湯器', 'ポンプ', '分電盤'][i % 4] + ' ' + i + '号', i % 7 ? '良好' : '要確認'].forEach(function (v) { r.insertCell().textContent = v; });
+  }
+  for (i = 0; i < 32; i++) {
+    r = t.insertRow();
+    for (j = 0; j < 32; j++) {
+      c = document.createElement(i && j ? 'td' : 'th');
+      c.textContent = i ? (j ? '●' : '職員' + i) : (j ? j + '日' : '氏名');
+      c.style.whiteSpace = 'nowrap'; r.appendChild(c);
+    }
+  }
+});
+</script>
+<script src="printfit.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="w">
+    <h1>PrintFit</h1>
+    <p class="t">Web画面を、帳票としてきれいに印刷する</p>
+    <p>業務システムの画面を「そのまま印刷」すると、メニューが出る・表が切れる・あと少しで1枚に収まらない。PrintFit は、HTML に属性を書くだけで、必要な範囲を、決まった用紙に、帳票の形で印刷できるようにする JavaScript ライブラリです。印刷が終わると、画面は元に戻ります。</p>
+    <p class="meta">依存ライブラリなし ／ 1ファイル（約5KB・gzip） ／ BSD 3-Clause ／ v1.1.0</p>
+    <div class="btns">
+      <a class="btn p" href="#demo">この場で試す</a>
+      <a class="btn s" href="#start">導入のしかた</a>
+      <a class="btn s" href="https://github.com/monou-jp/printfit">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="w lay">
+<nav class="toc" aria-label="目次">
+  <a href="#what">PrintFit とは</a>
+  <a href="#solve">解決できること</a>
+  <a href="#uses">用途</a>
+  <a href="#feat">できること</a>
+  <a href="#demo">試す</a>
+  <a href="#examples">サンプル</a>
+  <a href="#start">導入のしかた</a>
+  <a href="#options">属性の一覧</a>
+  <a href="#api">JavaScript</a>
+  <a href="#csp">セキュリティ</a>
+  <a href="#faq">よくある質問</a>
+  <a href="#notes">注意点</a>
+</nav>
+<main>
+
+<h2 id="what">PrintFit とは</h2>
+<p class="lead">Web で作った業務画面を、紙の帳票として印刷するための小さなライブラリです。サーバーで PDF を作る仕組みや、帳票専用のツールを入れなくても、今ある画面の HTML に <code>data-printfit-*</code> 属性を足すだけで使えます。</p>
+<div class="scroll"><img class="flow" src="img/flow.svg" alt="使い方の流れ: 1 読み込む（printfit.js を置き、script を1行足す） → 2 範囲を決める（用紙・行数・縮小を属性で書く） → 3 印刷する（終わると、画面は元に戻る）"></div>
+
+<h2 id="solve">解決できること</h2>
+<div class="pain"><span class="b">メニュー・ボタン・検索欄まで印刷される</span><span class="arrow" aria-hidden="true">→</span><span class="a">指定した範囲だけを印刷</span></div>
+<div class="pain"><span class="b">スクロール枠の中の表が、途中で切れる</span><span class="arrow" aria-hidden="true">→</span><span class="a">枠を広げ、最後の行まで印刷</span></div>
+<div class="pain"><span class="b">2枚目以降の表に見出しがない／ページ番号がない</span><span class="arrow" aria-hidden="true">→</span><span class="a">決まった行数で改ページし、見出しと「1 / 3」を付ける</span></div>
+<div class="pain"><span class="b">行が少ないと、帳票の形が崩れる</span><span class="arrow" aria-hidden="true">→</span><span class="a">空行で埋めて、いつも同じ形に</span></div>
+<div class="pain"><span class="b">あと少しで1枚に収まらない</span><span class="arrow" aria-hidden="true">→</span><span class="a">1枚、または横幅に収まるまで自動で縮小</span></div>
+<div class="pain"><span class="b">入力欄（textarea）の長い文章が切れる</span><span class="arrow" aria-hidden="true">→</span><span class="a">全文を印刷</span></div>
+<div class="pain"><span class="b">PDF に保存すると、ファイル名がサイト名になる</span><span class="arrow" aria-hidden="true">→</span><span class="a">「見積書_20261224」のような名前を指定</span></div>
+<figure>
+  <figcaption>同じ画面を印刷した結果（上: そのまま ／ 下: PrintFit）</figcaption>
+  <div class="shot"><img src="img/before-after.png" width="1600" height="1677" alt="上: そのまま印刷すると、メニューや検索欄まで出て、表はスクロール枠で6行目までしか印刷されず、2枚目は空白。下: PrintFit では点検記録の範囲だけが A4 3枚に印刷され、各ページに表の見出しとページ番号が付き、最後のページは空行で埋まっている。" loading="lazy"></div>
+</figure>
+
+<h2 id="uses">用途</h2>
+<div class="uses">
+  <div class="use"><img src="img/photos/inspection.jpg" width="800" height="520" alt="クリップボードに挟んだ記入用紙" loading="lazy"><div><h3>点検・作業の記録</h3><p>設備点検、日報、チェックリスト。行数を決めて空行で埋め、手書きで追記できる帳票に。</p></div></div>
+  <div class="use"><img src="img/photos/accounting.jpg" width="800" height="520" alt="机に広げた書類と電卓" loading="lazy"><div><h3>見積書・請求書・納品書</h3><p>A4 1枚に収め、PDF のファイル名に宛先と日付を入れて保存。</p></div></div>
+  <div class="use"><img src="img/photos/office.jpg" width="800" height="520" alt="ノートパソコンを見ながら資料に書き込む人" loading="lazy"><div><h3>管理画面の一覧・集計表</h3><p>検索結果や勤務表など横に長い表を、A4 横1枚に縮小して配布用に。</p></div></div>
+</div>
+
+<h2 id="feat">できること</h2>
+<div class="cards">
+  <div class="card"><h3>範囲だけを印刷</h3><p>ボタンに <code>data-printfit-print="#範囲"</code>。周りを隠すだけなので、入力値やイベントはそのまま。</p></div>
+  <div class="card"><h3>用紙・向き・余白</h3><p>A3〜A6、B4〜B6（JIS）、はがき、Letter、Legal、任意の mm 指定。</p></div>
+  <div class="card"><h3>1枚に収める縮小</h3><p><code>data-printfit-fit="page"</code> で1枚、<code>"width"</code> で横幅に収まるよう自動で縮小。</p></div>
+  <div class="card"><h3>行数での改ページ</h3><p>1枚目15行・以降20行のような指定も。各ページに見出し（thead）を付ける。</p></div>
+  <div class="card"><h3>空行とページ番号</h3><p>足りない行を空行で埋め、「1 / 3 ページ」などの書式でページ番号を付ける。</p></div>
+  <div class="card"><h3>切れずに最後まで</h3><p>スクロール枠・textarea・閉じた details の中身も、全部印刷。</p></div>
+  <div class="card"><h3>印刷日時・文書名 <span class="tag">v1.1</span></h3><p>印刷日時の差し込みと、PDF 保存時のファイル名（文書名）の指定。</p></div>
+  <div class="card"><h3>Ctrl+P にも効く</h3><p>ブラウザのメニューから印刷しても、同じ設定で印刷。</p></div>
+  <div class="card"><h3>CSP 対応 <span class="tag">v1.1</span></h3><p>nonce を使う厳しい Content-Security-Policy のサイトでも動く。</p></div>
+</div>
+
+<h2 id="demo">この場で試す</h2>
+<p>ボタンを押すと印刷画面が開きます。「PDF に保存」を選ぶと、紙を使わずに結果を確かめられます。</p>
+<section class="demo">
+  <div><h3>点検報告書（範囲だけ・10行ずつ・空行・ページ番号）</h3><p>下の枠の中だけを印刷します。25行の表を1枚10行ずつに分け、空行とページ番号を付けます。PDF のファイル名は「点検報告書_日付」になります。</p></div>
+  <div class="live">
+    <button data-printfit-print="#report">この報告書を印刷</button>
+    <section id="report" class="sheet" data-printfit-size="A4" data-printfit-margin="15" data-printfit-title="点検報告書_{yyyy}{mm}{dd}">
+      <h3>設備点検報告書 <small data-printfit-stamp></small></h3>
+      <label>所見<textarea rows="2">給湯設備に軽い水漏れあり。
 次回点検までに部品を手配する。
 応急処置として止水テープを使用した。
 担当者へ口頭で説明済み。</textarea></label>
-  <div class="scroll" style="max-height:14rem;overflow:auto">
-  <table data-printfit-rows="10" data-printfit-fill data-printfit-pageno>
-    <thead><tr><th>番号</th><th>設備</th><th>結果</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
-</section>
-</div><pre><code>&lt;button data-printfit-print=&quot;#report&quot;&gt;この報告書を印刷&lt;/button&gt;
-&lt;section id=&quot;report&quot; data-printfit-size=&quot;A4&quot; data-printfit-margin=&quot;15&quot;&gt;
+      <div class="scroll" style="max-height:14rem;overflow:auto">
+        <table data-printfit-rows="10" data-printfit-fill data-printfit-pageno>
+          <thead><tr><th>番号</th><th>設備</th><th>結果</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+<pre><code>&lt;button data-printfit-print="#report"&gt;この報告書を印刷&lt;/button&gt;
+&lt;section id="report" data-printfit-size="A4" data-printfit-margin="15"
+         data-printfit-title="点検報告書_{yyyy}{mm}{dd}"&gt;
   &lt;h3&gt;設備点検報告書 &lt;small data-printfit-stamp&gt;&lt;/small&gt;&lt;/h3&gt;
   &lt;textarea&gt;...&lt;/textarea&gt;
-  &lt;table data-printfit-rows=&quot;10&quot; data-printfit-fill data-printfit-pageno&gt;...&lt;/table&gt;
-&lt;/section&gt;</code></pre></section>
-<section class="demo"><div><h3>横長の表を1枚に収める</h3><p>用紙からはみ出す表を、A4横1枚に縮小します。</p></div><div class="live"><button data-printfit-print="#wide">横向き1枚で印刷</button>
-<div class="scroll" style="max-height:20rem;overflow:auto"><section id="wide" data-printfit-size="A4 landscape" data-printfit-margin="10">
-  <table data-printfit-fit="page" id="widet"></table>
-</section></div>
-</div><pre><code>&lt;button data-printfit-print=&quot;#wide&quot;&gt;横向き1枚で印刷&lt;/button&gt;
-&lt;div class=&quot;scroll&quot; style=&quot;max-height:20rem;overflow:auto&quot;&gt;&lt;section id=&quot;wide&quot; data-printfit-size=&quot;A4 landscape&quot; data-printfit-margin=&quot;10&quot;&gt;
-  &lt;table data-printfit-fit=&quot;page&quot; id=&quot;widet&quot;&gt;&lt;/table&gt;
-&lt;/section&gt;&lt;/div&gt;</code></pre></section>
+  &lt;table data-printfit-rows="10" data-printfit-fill data-printfit-pageno&gt;...&lt;/table&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<figure><figcaption>印刷結果（A4 3枚）</figcaption><div class="shot"><img src="img/report.png" width="1960" height="927" alt="点検報告書を印刷した結果。A4 3枚に10行ずつ分かれ、各ページに見出しとページ番号が付き、3枚目は空行で埋まっている。" loading="lazy"></div></figure>
 
-<h2 id="screen">画面の例</h2><figure><figcaption>10行ずつに分けた報告書（A4 3枚）</figcaption><div class="shot js"><img src="img/report.png" alt="10行ずつに分けた報告書（A4 3枚）" loading="lazy"></div></figure><figure><figcaption>横長の表を1枚に縮小（A4 横）</figcaption><div class="shot js"><img src="img/wide.png" alt="横長の表を1枚に縮小（A4 横）" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>ボタンに <code>data-printfit-print="#範囲"</code> を付けるだけで、その範囲だけを印刷</li><li>用紙の大きさ・向き・余白を指定できる</li><li>1枚、または横幅に収まるように自動で縮小</li><li>表を決まった行数で分け、各ページに見出しとページ番号を付ける</li><li>足りない行を空行で埋めて、帳票の形をそろえる</li><li>長い入力欄やスクロール枠の中身も、切らずに最後まで印刷</li><li>Ctrl+P での印刷にも同じ設定が効く</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="printfit.min.js" download>printfit.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;button data-printfit-print=&quot;#report&quot;&gt;印刷&lt;/button&gt;
+<section class="demo">
+  <div><h3>横長の表を1枚に収める</h3><p>用紙からはみ出す 32列の表を、A4 横1枚に縮小します。</p></div>
+  <div class="live">
+    <button data-printfit-print="#wide">横向き1枚で印刷</button>
+    <div class="scroll" style="max-height:20rem;overflow:auto"><section id="wide" data-printfit-size="A4 landscape" data-printfit-margin="10">
+      <table data-printfit-fit="page" id="widet"></table>
+    </section></div>
+  </div>
+<pre><code>&lt;button data-printfit-print="#wide"&gt;横向き1枚で印刷&lt;/button&gt;
+&lt;section id="wide" data-printfit-size="A4 landscape" data-printfit-margin="10"&gt;
+  &lt;table data-printfit-fit="page"&gt;...&lt;/table&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<figure><figcaption>印刷結果（A4 横 1枚、約50%に縮小）</figcaption><div class="shot"><img class="wide" src="img/wide.png" width="1396" height="1000" alt="32列31行の勤務表が、A4 横1枚に収まるよう縮小されて印刷されている。" loading="lazy"></div></figure>
 
-&lt;section id=&quot;report&quot; data-printfit-size=&quot;A4&quot; data-printfit-margin=&quot;12&quot;&gt;
-  &lt;table data-printfit-rows=&quot;20&quot; data-printfit-fill data-printfit-pageno&gt;...&lt;/table&gt;
-&lt;/section&gt;
-&lt;script src=&quot;printfit.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/printfit@1.0.0/printfit.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-printfit-print</code>（button）</td><td>なし</td><td>印刷する範囲。空ならページ全体</td></tr><tr><td><code>data-printfit-size</code></td><td><code>A4 portrait</code></td><td><code>A3</code> <code>A4</code> <code>A5</code> <code>B4</code> <code>B5</code>（JIS） <code>hagaki</code> と <code>landscape</code></td></tr><tr><td><code>data-printfit-margin</code></td><td><code>12</code></td><td>余白（mm）。<code>10 15</code> のように上下・左右も指定できる</td></tr><tr><td><code>data-printfit-fit</code></td><td>なし</td><td><code>page</code>: 1枚に収める / <code>width</code>: 横幅に収める</td></tr><tr><td><code>data-printfit-rows</code>（table）</td><td>なし</td><td>1枚あたりの行数。<code>15,20</code> なら1枚目15行、以降20行</td></tr><tr><td><code>data-printfit-fill</code>（table）</td><td>なし</td><td>足りない行を空行で埋める</td></tr><tr><td><code>data-printfit-pageno</code>（table）</td><td>なし</td><td>「1 / 3」を付ける</td></tr><tr><td><code>data-printfit-break</code></td><td>なし</td><td><code>before</code> / <code>after</code> / <code>avoid</code>（途中で分けない）</td></tr><tr><td><code>data-printfit-hide</code> / <code>data-printfit-only</code></td><td>なし</td><td>印刷しない / 印刷のときだけ出す</td></tr><tr><td><code>data-printfit-stamp</code></td><td>なし</td><td>印刷日時を入れる。<code>{date}</code> <code>{time}</code> が使える</td></tr><tr><td><code>data-printfit-color</code></td><td>なし</td><td>背景色も印刷する</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>window.PRINTFIT_CONFIG = { size: &#x27;A4&#x27;, orientation: &#x27;portrait&#x27;, margin: 12, minScale: 0.5 };
+<h2 id="examples">サンプル</h2>
+<p>実際の画面に近い形のサンプルです。それぞれのページで印刷を試せます。ソースは <a href="https://github.com/monou-jp/printfit/tree/main/docs/examples">docs/examples</a> にあります。</p>
+<div class="ex">
+  <a class="card" href="examples/admin.html"><img src="img/screen-admin.png" width="1280" height="860" alt="設備管理システムの点検記録画面。左にメニュー、上に検索欄、中央にスクロールする表。" loading="lazy"><h3>業務システムの一覧画面</h3><p>メニュー付きの画面から、点検記録だけを A4 に。1枚目12行・以降15行、印刷時だけ出る確認印欄。</p></a>
+  <a class="card" href="examples/quote.html"><img src="img/quote.png" width="800" height="1114" alt="御見積書を A4 1枚に印刷した結果。表の見出しに色が付き、空行で形が整っている。" loading="lazy"><h3>見積書（CSP あり）</h3><p>厳しい Content-Security-Policy の下で動く例。背景色の印刷、PDF のファイル名の指定。</p></a>
+</div>
 
-PrintFit.print(&#x27;#report&#x27;);
-document.addEventListener(&#x27;printfit:done&#x27;, () =&gt; { /* 画面を元に戻した後 */ });</code></pre><p><code>minScale</code> は縮小の下限です。これでも収まらないときは、下限の大きさで印刷し、コンソールに知らせます。</p>
-<h2 id="notes">注意点</h2><ul><li>用紙の大きさと向きの指定は、ブラウザとプリンタの設定に左右されます。導入時に実際のプリンタで確認してください。</li><li>「ヘッダーとフッター」（URLや日付）は、ブラウザの印刷画面で切ってください。</li><li>縦に結合したセル（rowspan）がある表と、tbody が複数ある表は、行数での分割に対応していません。</li><li>縮小率は画面の表示をもとに計算します。印刷専用のCSSで文字の大きさを大きく変えていると、ずれることがあります。</li><li>iPhone・iPad では、印刷画面の動きがパソコンと異なることがあります。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+<h2 id="start">導入のしかた</h2>
+<ol class="steps">
+  <li><b>ファイルを置く</b><br><a href="printfit.min.js" download>printfit.min.js</a> をダウンロードして、サイトの中に置きます（<a href="https://github.com/monou-jp/printfit/releases">リリース</a>からも入手できます）。</li>
+  <li><b>読み込む</b><br>HTML に1行足します。ファイル名は、置いたものに合わせてください。
+<pre><code>&lt;script src="printfit.min.js" defer&gt;&lt;/script&gt;</code></pre></li>
+  <li><b>範囲と印刷ボタンを決める</b>
+<pre><code>&lt;button data-printfit-print="#report"&gt;印刷&lt;/button&gt;
+
+&lt;section id="report" data-printfit-size="A4" data-printfit-margin="12"&gt;
+  &lt;h1&gt;点検記録&lt;/h1&gt;
+  &lt;table data-printfit-rows="20" data-printfit-fill data-printfit-pageno&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;...&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;</code></pre></li>
+  <li><b>印刷して確かめる</b><br>ボタンを押して印刷画面を開き、「PDF に保存」や実際のプリンタで確かめます。</li>
+</ol>
+<h3>CDN から読み込む</h3>
+<p>ファイルを置かずに使う場合です。<code>integrity</code> を付けると、配信元のファイルが書き換えられても読み込まれません。業務システムや外部に接続できない環境では、ファイルを置く方法を使ってください。</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/printfit@1.1.0/printfit.min.js" integrity="sha384-qbiZJJNxZTuximXxxo7fItu3mpwUBwUcLiOMQGWJUug6w7WSSLgS9WJmrxbuFKYH" crossorigin="anonymous" defer&gt;&lt;/script&gt;</code></pre>
+<h3>npm で入れる</h3>
+<pre><code>npm install github:monou-jp/printfit#v1.1.0</code></pre>
+<pre><code>// バンドラーを使う場合。読み込むだけで属性が効き、window.PrintFit も使える
+import PrintFit from 'printfit';
+PrintFit.print('#report');</code></pre>
+
+<h2 id="options">属性の一覧</h2>
+<div class="scroll"><table class="ref">
+<thead><tr><th>属性</th><th>付ける場所</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>data-printfit-print</code></td><td>ボタン</td><td>押すと、値に書いた範囲（CSS セレクタ）だけを印刷。空ならページ全体。ボタン自体は印刷されない</td></tr>
+<tr><td><code>data-printfit-size</code></td><td>範囲</td><td>用紙。<code>A3</code> <code>A4</code> <code>A5</code> <code>A6</code> <code>B4</code> <code>B5</code> <code>B6</code>（JIS） <code>hagaki</code> <code>letter</code> <code>legal</code> または <code>100x150</code>（mm）。後ろに <code>landscape</code>（横）を付けられる。既定 <code>A4 portrait</code></td></tr>
+<tr><td><code>data-printfit-margin</code></td><td>範囲</td><td>余白（mm）。<code>12</code>、<code>10 15</code>（上下 左右）、<code>10 15 20 15</code>（上 右 下 左）。既定 <code>12</code></td></tr>
+<tr><td><code>data-printfit-title</code></td><td>範囲</td><td>印刷中だけ文書名を変える。PDF に保存するときのファイル名の候補になる。例: <code>見積書_{yyyy}{mm}{dd}</code></td></tr>
+<tr><td><code>data-printfit-fit</code></td><td>任意の要素</td><td><code>page</code>: 1枚に収める ／ <code>width</code>: 横幅に収める</td></tr>
+<tr><td><code>data-printfit-rows</code></td><td>table</td><td>1枚あたりの行数。<code>15,20</code> なら1枚目15行、以降20行</td></tr>
+<tr><td><code>data-printfit-fill</code></td><td>table</td><td>足りない行を空行で埋める</td></tr>
+<tr><td><code>data-printfit-pageno</code></td><td>table</td><td>ページ番号を付ける。値で書式を変えられる。例: <code>{page} / {pages} ページ</code></td></tr>
+<tr><td><code>data-printfit-break</code></td><td>任意の要素</td><td><code>before</code>（前で改ページ） ／ <code>after</code>（後で改ページ） ／ <code>avoid</code>（途中で分けない）</td></tr>
+<tr><td><code>data-printfit-hide</code></td><td>任意の要素</td><td>印刷しない</td></tr>
+<tr><td><code>data-printfit-only</code></td><td>任意の要素</td><td>印刷のときだけ出す（画面では隠れる）</td></tr>
+<tr><td><code>data-printfit-stamp</code></td><td>任意の要素</td><td>印刷日時を入れる（印刷のときだけ出る）。既定の書式は <code>印刷日時: {date} {time}</code></td></tr>
+<tr><td><code>data-printfit-color</code></td><td>任意の要素</td><td>中の背景色も印刷する</td></tr>
+<tr><td><code>data-printfit-closed</code></td><td>details</td><td>閉じたまま印刷する（既定では開いて印刷）</td></tr>
+<tr><td><code>data-printfit-keep</code></td><td>スクロール枠</td><td>スクロール枠を広げずに印刷する</td></tr>
+</tbody></table></div>
+<h3>差し込みに使える記号</h3>
+<p><code>data-printfit-stamp</code>・<code>data-printfit-title</code>・<code>data-printfit-pageno</code> の値に書けます。</p>
+<div class="scroll"><table>
+<thead><tr><th>記号</th><th>例</th><th>記号</th><th>例</th></tr></thead>
+<tbody>
+<tr><td><code>{date}</code></td><td>2026/12/24</td><td><code>{time}</code></td><td>9:05</td></tr>
+<tr><td><code>{yyyy}</code> <code>{mm}</code> <code>{dd}</code></td><td>2026 12 24</td><td><code>{hh}</code> <code>{mi}</code></td><td>09 05</td></tr>
+<tr><td><code>{page}</code> <code>{pages}</code></td><td>ページ番号・総数（pageno のみ）</td><td><code>{title}</code></td><td>元の文書名（title のみ）</td></tr>
+</tbody></table></div>
+
+<h2 id="api">JavaScript から使う</h2>
+<pre><code>// 既定の設定（読み込む前に置く）。属性があれば、そちらが優先
+window.PRINTFIT_CONFIG = { size: 'A4', orientation: 'portrait', margin: 12, minScale: 0.5 };
+
+PrintFit.print('#report');           // 範囲を印刷（要素を渡してもよい）
+PrintFit.configure({ minScale: 0.6 }); // 読み込んだ後に設定を変える
+
+document.addEventListener('printfit:before', (e) =&gt; { /* 準備の前。e.detail.target / e.detail.paper */ });
+document.addEventListener('printfit:ready',  (e) =&gt; { /* 準備ができた（印刷の直前） */ });
+document.addEventListener('printfit:done',   (e) =&gt; { /* 印刷が終わり、画面を元に戻した後 */ });</code></pre>
+<div class="scroll"><table class="ref">
+<thead><tr><th>名前</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>PrintFit.print(範囲)</code></td><td>範囲（CSS セレクタか要素）を印刷する。省略するとページ全体</td></tr>
+<tr><td><code>PrintFit.prepare(範囲)</code> / <code>cleanup()</code></td><td>印刷の準備だけを行う／元に戻す。Puppeteer などで PDF を作るときに使う</td></tr>
+<tr><td><code>PrintFit.configure(設定)</code></td><td>設定を変える</td></tr>
+<tr><td><code>PrintFit.isActive()</code></td><td>印刷の準備中かどうか</td></tr>
+<tr><td><code>PrintFit.paper(用紙, 余白)</code></td><td>用紙の寸法（mm）を求める</td></tr>
+<tr><td><code>size</code> / <code>orientation</code> / <code>margin</code></td><td>属性がないときの用紙・向き・余白</td></tr>
+<tr><td><code>minScale</code></td><td>縮小の下限（既定 0.5）。これでも収まらないときは下限の大きさで印刷し、コンソールに知らせる</td></tr>
+<tr><td><code>page</code></td><td><code>false</code> にすると、用紙と余白（<code>@page</code>）を出力しない。自分の CSS で指定したいとき</td></tr>
+<tr><td><code>nonce</code></td><td>CSP の nonce。省略すると、読み込んだ script タグの nonce を使う</td></tr>
+</tbody></table></div>
+<p>TypeScript の型定義（<code>printfit.d.ts</code>）を同梱しています。</p>
+
+<h2 id="csp">セキュリティ</h2>
+<ul>
+  <li>画面の文字は <code>textContent</code> で扱い、HTML として解釈しません。入力された文章や属性の値から、スクリプトが動くことはありません。</li>
+  <li>用紙と余白は数値として読み取ってから CSS に書くため、属性の値から任意の CSS を差し込むことはできません。</li>
+  <li>外部への通信、Cookie・ストレージの読み書きはしません。</li>
+  <li>Content-Security-Policy で <code>style-src 'nonce-…'</code> を使っている場合は、script タグに nonce を付けると、PrintFit が作る style タグにも同じ nonce を付けます。
+<pre><code>&lt;script src="printfit.min.js" nonce="（アクセスごとの乱数）" defer&gt;&lt;/script&gt;</code></pre></li>
+</ul>
+<p>脆弱性を見つけた場合は、公開の Issue ではなく、<a href="https://github.com/monou-jp/printfit/security">GitHub のセキュリティ報告</a>からお知らせください。</p>
+
+<h2 id="faq">よくある質問</h2>
+<details class="faq"><summary>React・Vue などでも使えますか？</summary><p>使えます。属性を JSX やテンプレートに書き、<code>import 'printfit'</code>（または script タグ）で読み込むだけです。印刷中は DOM を一時的に変えますが、印刷が終わるとすべて元に戻します。印刷中に画面を描き直すと、元に戻せないことがあるため、印刷中は状態を変えないでください。</p></details>
+<details class="faq"><summary>サーバーで PDF を作りたいのですが。</summary><p>Puppeteer や Playwright で画面を開き、<code>PrintFit.prepare('#範囲')</code> を呼んでから <code>page.pdf({ preferCSSPageSize: true })</code> を実行してください。このページの画像も、その方法で作っています。</p></details>
+<details class="faq"><summary>URL や日付が用紙の上下に出てしまいます。</summary><p>ブラウザが付ける「ヘッダーとフッター」です。Web ページからは消せないため、印刷画面の詳細設定で切ってください。</p></details>
+<details class="faq"><summary>用紙の大きさが変わりません。</summary><p>ブラウザやプリンタの設定が優先されることがあります。印刷画面で用紙を「既定」にするか、プリンタ側の設定を確かめてください。</p></details>
+<details class="faq"><summary>背景色が印刷されません。</summary><p>ブラウザの既定では背景を印刷しません。<code>data-printfit-color</code> を付けた要素の中は、背景色も印刷するよう指定します。</p></details>
+
+<h2 id="notes">注意点</h2>
+<ul>
+  <li>用紙の大きさと向きの指定は、ブラウザとプリンタの設定に左右されます。導入時に実際のプリンタで確認してください。</li>
+  <li>縦に結合したセル（rowspan）がある表と、tbody が複数ある表は、行数での分割に対応していません（そのまま印刷します）。</li>
+  <li>縮小率は画面の表示をもとに計算します。印刷専用の CSS で文字の大きさを大きく変えていると、ずれることがあります。</li>
+  <li>縮小する要素は、測るために一時的に別の場所へ移します。中に iframe があると、読み込み直されることがあります。</li>
+  <li>iPhone・iPad では、印刷画面の動きがパソコンと異なることがあります。</li>
+</ul>
+<h3 id="env">動作環境</h3>
+<p>Chrome・Edge・Firefox（126 以降）・Safari の最近の版。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+
+</main>
+</div>
+<footer>
+  <div class="w">
+    <p>PrintFit — BSD 3-Clause License ／ 制作: <a href="https://monou.jp">門王</a> ／ <a href="https://github.com/monou-jp/printfit">GitHub</a></p>
+    <p>写真: <a href="https://unsplash.com/">Unsplash</a>（<a href="https://unsplash.com/license">Unsplash License</a>）</p>
+  </div>
+</footer>
+</body>
+</html>

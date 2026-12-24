@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  厳しい Content-Security-Policy の例。インラインの style を許していなくても、
+  script に付けた nonce を PrintFit が読み取り、自分の <style> にも付ける。
+  ※ 実際のサイトでは、nonce はアクセスごとに作り直す乱数にしてください（ここでは説明のため固定）。
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'nonce-printfit-demo'; style-src 'self' 'nonce-printfit-demo'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>サンプル: 見積書（CSP あり） | PrintFit</title>
+<link rel="stylesheet" href="example.css">
+<script src="../printfit.js" nonce="printfit-demo" defer></script>
+</head>
+<body>
+<header class="bar"><strong>見積書の作成</strong><a href="../">PrintFit の説明に戻る</a></header>
+<main class="main">
+  <div class="tools">
+    <button type="button" data-printfit-print="#quote">見積書を印刷・PDF に保存</button>
+    <span class="note">PDF に保存すると、ファイル名の候補が「見積書_株式会社サンプル_日付」になります。</span>
+  </div>
+
+  <section id="quote" class="paper" data-printfit-size="A4" data-printfit-margin="15" data-printfit-title="見積書_株式会社サンプル_{yyyy}{mm}{dd}" data-printfit-color>
+    <h1>御見積書</h1>
+    <div class="meta">
+      <div><p class="to">株式会社サンプル 御中</p><p>下記のとおり、お見積り申し上げます。</p><p class="total">合計金額 ¥1,056,000（税込）</p></div>
+      <div><p>見積日: <span data-printfit-stamp="{date}">（印刷した日）</span><br>有効期限: 発行日より30日</p>
+        <p>門王システム株式会社<br>東京都千代田区0-0-0</p>
+        <div class="seal"><div>担当</div><div>承認</div></div></div>
+    </div>
+    <table data-printfit-rows="12" data-printfit-fill>
+      <thead><tr class="band"><th>品名</th><th class="n">数量</th><th class="n">単価</th><th class="n">金額</th></tr></thead>
+      <tbody>
+        <tr><td>業務システム 帳票印刷機能 追加</td><td class="n">1</td><td class="n">480,000</td><td class="n">480,000</td></tr>
+        <tr><td>点検記録 画面改修</td><td class="n">1</td><td class="n">220,000</td><td class="n">220,000</td></tr>
+        <tr><td>見積書・請求書 書式作成</td><td class="n">2</td><td class="n">80,000</td><td class="n">160,000</td></tr>
+        <tr><td>導入支援（現地）</td><td class="n">1</td><td class="n">100,000</td><td class="n">100,000</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3" class="n">小計</td><td class="n">960,000</td></tr>
+        <tr><td colspan="3" class="n">消費税（10%）</td><td class="n">96,000</td></tr>
+        <tr><td colspan="3" class="n"><b>合計</b></td><td class="n"><b>1,056,000</b></td></tr>
+      </tfoot>
+    </table>
+    <p class="note">備考: 納期はご発注から約1か月です。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+name: 機能の提案
+description: こんな帳票を印刷したい、こんな指定がほしい など
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 困っていること・したいこと
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 考えている指定の方法
+      description: 属性や JavaScript の書き方の案があれば。

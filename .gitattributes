@@ -1,3 +1,9 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+*.ico binary
+# 作成物は差分を折りたたむ
+printfit.min.js linguist-generated=true -diff
+docs/printfit.js linguist-generated=true
+docs/printfit.min.js linguist-generated=true -diff

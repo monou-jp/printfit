@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル: 業務システムの一覧画面 | PrintFit</title>
+<link rel="stylesheet" href="example.css">
+<script src="../printfit.js" defer></script>
+</head>
+<body>
+<header class="bar"><strong>設備管理システム</strong><span>ログイン中: 山田 太郎</span><a href="../">PrintFit の説明に戻る</a></header>
+<div class="app">
+  <nav class="side" aria-label="メニュー">
+    <a href="#">ダッシュボード</a><a class="on" href="#">点検記録</a><a href="#">設備台帳</a><a href="#">発注</a><a href="#">設定</a>
+  </nav>
+  <main class="main">
+    <div class="tools">
+      <label>期間 <input type="month" value="2026-12"></label>
+      <label>拠点 <select><option>本社ビル</option><option>第2倉庫</option></select></label>
+      <button class="sub" type="button">検索</button>
+      <!-- この範囲だけを印刷する。用紙・余白・PDF のファイル名も属性で決める -->
+      <button type="button" data-printfit-print="#sheet">点検記録を印刷</button>
+    </div>
+
+    <section id="sheet" class="paper" data-printfit-size="A4" data-printfit-margin="12 15" data-printfit-title="点検記録_{yyyy}{mm}{dd}">
+      <h1>設備点検記録 <small class="note" data-printfit-stamp="（印刷 {date} {time}）"></small></h1>
+      <dl class="kv"><dt>拠点</dt><dd>本社ビル</dd><dt>期間</dt><dd>2026年12月</dd><dt>点検者</dt><dd>山田 太郎</dd></dl>
+      <label for="memo"><b>所見</b></label>
+      <textarea id="memo" rows="2">3階の空調機で異音あり。フィルターの清掃後も続くため、業者に点検を依頼した。
+給湯器 12号は部品交換済み。次回点検で動作を確認する。
+非常用照明の電池切れ 2件。交換用の電池を発注した。</textarea>
+      <p class="note" data-printfit-hide>※ 表は画面ではスクロールしますが、印刷では 15 行ずつに分け、各ページに見出しを付けます。</p>
+      <div class="box">
+        <table data-printfit-rows="12,15" data-printfit-fill data-printfit-pageno="{page} / {pages} ページ">
+          <thead><tr><th class="n">No.</th><th>設備</th><th>場所</th><th>点検日</th><th>結果</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p data-printfit-only class="note">確認印: ＿＿＿＿＿＿＿＿　（この欄は印刷のときだけ出ます）</p>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('rows'), kinds = ['空調機', '給湯器', 'ポンプ', '分電盤', '非常用照明'], places = ['1階', '2階', '3階', '屋上', '地下'];
+  for (var i = 1; i <= 34; i++) {
+    var r = b.insertRow();
+    [i, kinds[i % 5] + ' ' + i + '号', places[i % 5], '12/' + (1 + i % 28), i % 6 ? '良好' : '要確認'].forEach(function (v, k) {
+      var c = r.insertCell(); c.textContent = v; if (!k) c.className = 'n';
+    });
+  }
+})();
+</script>
+</body>
+</html>

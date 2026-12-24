@@ -1,0 +1,41 @@
+name: 不具合の報告
+description: 思ったとおりに印刷されない、エラーが出る など
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: どう印刷されたか。できれば PDF に保存した結果の画像を添えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した結果
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: 再現できる HTML
+      description: 不要な部分を省いた、最小の HTML があると調べやすくなります。
+      render: html
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと版・OS
+      placeholder: 例) Chrome 131 / Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PrintFit の版
+      placeholder: 例) 1.1.0（PrintFit.version で確認できます）
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: プリンタ・用紙（関係ありそうな場合）

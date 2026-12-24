@@ -1,20 +1,45 @@
 {
   "name": "printfit",
-  "version": "1.0.0",
-  "description": "Web画面を、帳票としてきれいに印刷するライブラリ",
+  "version": "1.1.0",
+  "description": "Web画面を、帳票としてきれいに印刷するライブラリ（範囲印刷・1枚に縮小・行数での改ページ・見出しの繰り返し）",
+  "keywords": [
+    "print",
+    "printing",
+    "report",
+    "form",
+    "table",
+    "pagination",
+    "page-break",
+    "帳票",
+    "印刷"
+  ],
   "main": "printfit.js",
+  "types": "printfit.d.ts",
   "unpkg": "printfit.min.js",
   "jsdelivr": "printfit.min.js",
   "files": [
     "printfit.js",
-    "printfit.min.js"
+    "printfit.min.js",
+    "printfit.d.ts"
   ],
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.js",
+    "test": "node --test test/",
+    "check": "node scripts/build.js --check"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "terser": "^5.39.0"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/printfit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/monou-jp/printfit/issues"
   },
   "homepage": "https://monou-jp.github.io/printfit/",
   "author": "門王 (https://monou.jp)",
