@@ -28,7 +28,7 @@
     "check": "node scripts/build.js --check"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "terser": "^5.39.0"
   },
   "engines": {
